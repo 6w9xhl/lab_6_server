@@ -19,7 +19,7 @@ const feedbackFile = path.join(dataDir, 'feedback.jsonl');
 // обробка JSON-запитів
 server.use(restify.plugins.bodyParser({
     mapParams: false,
-    maxBodySize: 16384
+    maxBodySize: 10240
 }));
 
 // перевірка отриманих даних
