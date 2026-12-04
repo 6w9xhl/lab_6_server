@@ -1,0 +1,311 @@
+:root {
+    --page-bg: #f8f9fa;
+    --container-bg: #ffffff;
+    --text: #333333;
+    --heading: #7b3fb6;
+    --border: #dddddd;
+    --card-bg: #f4f6f8;
+    --muted: #6c757d;
+    --link: #d35400;
+    --link-hover: #e67e22;
+    --focus: #2980b9;
+    --btn-bg: #2c3e50;
+    --btn-text: #ffffff;
+    --overlay: rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] {
+    --page-bg: #0f1216;
+    --container-bg: #1a1e24;
+    --text: #dde1e6;
+    --heading: #c8a2ff;
+    --border: #353b44;
+    --card-bg: #232830;
+    --muted: #98a2ad;
+    --link: #ff9a52;
+    --link-hover: #ffb780;
+    --focus: #5dade2;
+    --btn-bg: #9cc3e8;
+    --btn-text: #11151a;
+    --overlay: rgba(0, 0, 0, 0.75);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    padding: 20px;
+    background-color: var(--page-bg);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--container-bg);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+main section:first-of-type,
+main section:nth-of-type(4),
+main section:nth-of-type(7),
+main section:last-of-type {
+    grid-column: 1 / -1;
+}
+
+main section {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#main-header {
+    border-bottom: 2px solid var(--heading);
+    padding-bottom: 15px;
+    text-align: center;
+}
+
+.header-toolbar {
+    text-align: right;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+ul {
+    padding-left: 1.2em;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a[href^="mailto:"] {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--link-hover);
+}
+
+a:focus {
+    outline: 2px dashed var(--focus);
+    outline-offset: 4px;
+}
+
+/* Кнопки*/
+.btn {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 2px solid var(--btn-bg);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn:focus-visible {
+    outline: 2px dashed var(--focus);
+    outline-offset: 3px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--heading);
+}
+
+/* Відгуки  */
+#reviews-status {
+    color: var(--muted);
+}
+
+#reviews-list {
+    display: grid;
+    gap: 12px;
+}
+
+.comment-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+.comment-name {
+    color: var(--heading);
+    font-size: 1rem;
+    text-transform: capitalize;
+}
+
+.comment-email {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.comment-body {
+    font-size: 0.95rem;
+}
+
+/* Футер та localStorage */
+footer {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.system-info {
+    margin-top: 12px;
+}
+
+.system-info h3 {
+    font-size: 0.85rem;
+    color: var(--heading);
+    margin-bottom: 6px;
+}
+
+.storage-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 2px 12px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.storage-list dt {
+    font-weight: bold;
+    color: var(--heading);
+}
+
+.storage-list dd {
+    overflow-wrap: anywhere;
+}
+
+/* Модальне вікно  */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--overlay);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    overflow-y: auto;
+    background: var(--container-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.modal label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.modal input,
+.modal textarea {
+    width: 100%;
+    font: inherit;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+}
+
+.modal textarea {
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    #main-header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .storage-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* оформлення списку тем звернення */
+#contact-topic {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border: 1px solid;
+    border-radius: 6px;
+    background-color: var(--page-bg);
+    color: inherit;
+    font: inherit;
+    box-sizing: border-box;
+    cursor: pointer;
+}
